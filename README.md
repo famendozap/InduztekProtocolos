@@ -93,6 +93,31 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb reverse --list
 ```
 
+### 👨‍💼 Creación del Usuario Administrador / Jefe Técnico (JSON para Backend)
+
+Al iniciar con una base de datos MySQL vacía, puedes poblar el primer usuario **Jefe** mediante una petición `POST` al endpoint `/api/auth/registro`:
+
+```json
+{
+  "username": "jefe",
+  "nombre": "Carlos Jefe",
+  "contrasena": "Induztek#2025",
+  "rol": "JEFE",
+  "preguntaSeguridad": "¿Ciudad de nacimiento?",
+  "respuestaSeguridad": "santiago",
+  "secCertificacion": null,
+  "especialidadTecnica": null,
+  "rutColegiatura": null,
+  "registroProfesional": null,
+  "departamentoSucursal": "Supervisión Central Santiago",
+  "codigoAutorizacion": "AUT-JEFE-2025",
+  "empresaNombre": null,
+  "rutEmpresa": null,
+  "direccionEmpresa": null,
+  "telefonoContacto": null
+}
+```
+
 La app requiere permiso de Internet y permite HTTP sin TLS para pruebas locales. No uses HTTP para una publicación en Internet.
 
 Para compilar y ejecutar las pruebas en Windows:
